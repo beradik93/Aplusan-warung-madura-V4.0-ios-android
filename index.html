@@ -2739,7 +2739,8 @@ ${menu}`, '1');
         function parseAgenTextToPreview() {
             const raw = document.getElementById('agen-raw-text')?.value || '';
             const autoSplitSlop = document.getElementById('agen-auto-split-slop')?.checked !== false;
-            const lines = raw.split(/?
+            const lines = raw.split(/
+?
 /).map(l => l.trim()).filter(Boolean);
             const rows = [];
 
