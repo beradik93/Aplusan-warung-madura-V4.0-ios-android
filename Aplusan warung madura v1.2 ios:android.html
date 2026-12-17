@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aplusan Warung Madura - Created by Ahmad KH</title>
+    <!-- PWA & Mobile App Meta Tags (Android & iOS) -->
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Aplusan WM">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+    <link id="favicon-link" rel="icon" type="image/png" href="">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .marquee-viewport {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            will-change: transform;
+            animation: headerMarquee 13s linear infinite;
+        }
+        .marquee-viewport:hover .marquee-track,
+        .marquee-viewport:active .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes headerMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #thermal-print-area, #thermal-print-area * { visibility: visible; }
+            #thermal-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-28">
+
+    <!-- HEADER UTAMA -->
+    <header class="sticky top-0 z-30 bg-emerald-900 text-white shadow-lg border-b border-emerald-800">
+        <div class="max-w-2xl mx-auto px-3.5 py-3">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <button type="button" onclick="openProfileModal()" title="Buka Profil Warung"
+                    class="relative w-11 h-11 rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-emerald-950 flex items-center justify-center shrink-0 shadow-md border-2 border-amber-200/80 transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                        <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+                        <path d="M2 7h20"/>
+                    </svg>
+                </button>
+
+                <div class="min-w-0 flex-1">
+                    <div class="marquee-viewport">
+                        <div class="marquee-track text-sm sm:text-base font-extrabold tracking-tight">
+                            <span id="header-marquee-copy-1" class="pr-10">
+                                Aplusan Warung Madura &bull; <span class="text-amber-300 font-extrabold">Created by Ahmad KH</span>
+                            </span>
+                            <span id="header-marquee-copy-2" class="pr-10" aria-hidden="true">
+                                Aplusan Warung Madura &bull; <span class="text-amber-300 font-extrabold">Created by Ahmad KH</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p id="header-subtitle-text" class="text-[11px] text-emerald-200 truncate">
+                        Cek Modal Barang, Obat Bijian &amp; Bagi 2 Orang Pulang
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="header-sync-btn" onclick="openOnlineSyncModal()" title="Pengaturan Mode Online Firebase & Offline"
+                        class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-extrabold flex items-center gap-1.5 shrink-0 transition">
+                        <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span id="header-sync-text">Offline</span>
+                    </button>
+
+                    <button type="button" onclick="openBackupModal()" class="px-2.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-700 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                        <span>Backup</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="pwa-install-banner" class="hidden mb-2.5 bg-amber-400/95 text-emerald-950 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+                <div class="min-w-0">
+                    <span class="block text-xs font-extrabold leading-tight">Install Jadi Aplikasi HP (Android / iOS)</span>
+                    <span id="pwa-install-sub" class="block text-[10px] font-semibold text-emerald-900 truncate">Buka layar penuh &amp; tetap jalan saat offline</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="pwa-install-action-btn" onclick="triggerPwaInstall()" class="px-2.5 py-1.5 rounded-lg bg-emerald-950 text-amber-300 font-extrabold text-[11px]">Install</button>
+                    <button type="button" onclick="dismissPwaBanner()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/60 text-emerald-950 font-bold text-[11px]">Tutup</button>
+                </div>
+            </div>
+
+            <div class="bg-emerald-950/75 border border-emerald-700/70 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-semibold text-emerald-200">Total Aset Gabungan</span>
+                        <span id="header-mode-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-800 text-amber-300">GABUNGAN</span>
+                    </div>
+                    <div id="header-modal-baru" class="text-xl sm:text-2xl font-extrabold text-amber-300 tracking-tight truncate mt-0.5">Rp 0</div>
+                </div>
+                <div class="text-right shrink-0">
+                    <span class="block text-[10px] text-emerald-300 mb-1">Hasil Adu Modal</span>
+                    <span id="header-status-pill" class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-700 text-slate-200">Pas (Rp 0)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-2xl mx-auto px-3 sm:px-4 pt-3.5 space-y-3.5">
+        <nav class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl">
+            <button type="button" id="tab-items-btn" onclick="switchMainTab('items')" class="py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-emerald-900 shadow-sm transition">1. Bikin Struk</button>
+            <button type="button" id="tab-total-btn" onclick="switchMainTab('total')" class="py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition">2. Total Struk</button>
+            <button type="button" id="tab-adu-btn" onclick="switchMainTab('adu')" class="py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition">3. Adu Modal</button>
+        </nav>
+
+        <!-- PANEL 1 -->
+        <section id="panel-items" class="space-y-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2.5">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                    <label for="input-active-rack-label" class="block text-[10px] font-bold text-slate-600 mb-1">Nama Rak / Petugas Struk Ini</label>
+                    <input type="text" id="input-active-rack-label" oninput="onActiveRackLabelInput(this.value)" placeholder="Mis: Rak Obat / Rak Rokok / Budi"
+                        class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-emerald-600">
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-500 block">Total Modal Rak Layar Ini</span>
+                        <strong id="active-rack-display" class="text-lg sm:text-xl font-extrabold text-emerald-800">Rp 0</strong>
+                    </div>
+                    <button type="button" onclick="lockActiveRack()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-extrabold text-xs">+ Kunci ke Total</button>
+                </div>
+                <button type="button" onclick="sendBarangStrukToWa()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition">Struk Barang ke WA</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="openAddItemModal()" class="w-full py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs sm:text-sm shadow-sm border border-amber-500/40 transition">+ Tambah Produk Baru (Manual)</button>
+                <button type="button" onclick="openScanAgenModal()" class="w-full py-3 px-4 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs sm:text-sm shadow-sm border border-sky-800 transition">Foto / Salin Struk Agen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <input type="text" id="search-input" oninput="renderItemsList()" placeholder="Cari beras, rokok, promag, bodrex..."
+                        class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:bg-white focus:border-emerald-600">
+                    <button type="button" id="filter-filled-btn" onclick="toggleFilterFilled()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs shrink-0">Hanya Yg Diisi</button>
+                </div>
+                <div id="category-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
+            <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+                <span id="items-summary-count">0 produk</span>
+                <button type="button" onclick="zeroCurrentRack()" class="text-rose-600 hover:text-rose-700 font-bold">Nol-kan Qty Rak Layar</button>
+            </div>
+            <div id="items-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- PANEL 2 -->
+        <section id="panel-total" class="hidden space-y-3">
+            <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs sm:text-sm font-extrabold text-sky-950 block">Total Modal Barang (Struk Barang)</span>
+                        <span class="text-[11px] text-sky-800">Kumpulan semua struk rak &amp; gabungan struk dari HP teman</span>
+                    </div>
+                    <span id="batch-count-label" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 shrink-0">0 Struk</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-white rounded-xl p-2.5 border border-sky-100"><span class="block text-[10px] text-slate-500">Struk Terkunci:</span><strong id="locked-total-display" class="text-xs sm:text-sm font-extrabold text-sky-900">Rp 0</strong></div>
+                    <div class="bg-white rounded-xl p-2.5 border border-sky-100"><span class="block text-[10px] text-slate-500">Rak Aktif Layar:</span><strong id="active-rack-display-tab2" class="text-xs sm:text-sm font-extrabold text-emerald-700">Rp 0</strong></div>
+                    <div class="bg-emerald-900 rounded-xl p-2.5 border border-emerald-800 text-white"><span class="block text-[10px] text-emerald-200">Total Barang:</span><strong id="items-grand-modal-display" class="text-xs sm:text-sm font-extrabold text-amber-300">Rp 0</strong></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="lockActiveRack()" class="bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition">+ Kunci Rak Aktif (Qty Jadi 0)</button>
+                    <button type="button" onclick="openMergeFriendModal()" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">+ Gabung Struk Teman</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="copyShareBatchCode()" class="flex-1 bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 font-bold text-xs py-2.5 px-3 rounded-xl transition">Kirim Kode Struk ke WA</button>
+                    <button type="button" onclick="openPrintModal('gabungan')" class="flex-1 bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">Print Gabungan (1 Struk)</button>
+                    <button type="button" id="btn-clear-batches" onclick="clearAllBatches()" class="hidden bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold text-xs py-2.5 px-3 rounded-xl transition">Hapus Semua</button>
+                </div>
+                <div id="batches-list" class="space-y-1.5"></div>
+            </div>
+        </section>
+
+        <!-- PANEL 3 -->
+        <section id="panel-adu" class="hidden space-y-3.5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3.5">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Menu Adu Modal &amp; Bagi Hasil</h2>
+                        <p class="text-[11px] text-slate-500">Adu Modal Lama vs Total Aset Gabungan (Bagi 50:50)</p>
+                    </div>
+                    <button type="button" onclick="openProfileModal()" class="text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg shrink-0">Profil &amp; Shift</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <label for="input-modal-lama" class="block text-[11px] font-bold text-slate-700 mb-1">Modal Lama (Patokan Shift Lalu)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">Rp</span>
+                            <input type="text" inputmode="numeric" id="input-modal-lama" oninput="onModalLamaInput(this)" placeholder="0" class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm font-extrabold text-slate-900">
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            <label for="input-modal-baru" class="text-[11px] font-bold text-emerald-950">Modal Baru (Dari Cek Barang / Edit)</label>
+                            <button type="button" id="btn-reset-auto" onclick="setModalBaruAuto()" class="hidden text-[10px] font-extrabold bg-amber-300 text-amber-950 px-2 py-0.5 rounded-md">Kembali Auto</button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-emerald-700">Rp</span>
+                            <input type="text" inputmode="numeric" id="input-modal-baru" oninput="onModalBaruManualInput(this)" placeholder="0" class="w-full bg-white border border-emerald-300 rounded-xl pl-9 pr-3 py-2 text-sm font-extrabold text-emerald-950">
+                        </div>
+                        <span id="modal-baru-hint" class="block text-[10px] text-emerald-800 mt-1">Otomatis dari menu Cek Barang</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+                        <label for="input-uang-simpan" class="block text-[11px] font-bold text-amber-950 mb-1">Uang Disimpan Selama Jaga</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-amber-700">Rp</span>
+                            <input type="text" inputmode="numeric" id="input-uang-simpan" oninput="onUangSimpanInput(this)" placeholder="0" class="w-full bg-white border border-amber-300 rounded-xl pl-9 pr-3 py-2 text-sm font-extrabold text-amber-950">
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <label for="input-laci-qris-adu" class="block text-[11px] font-bold text-slate-700 mb-1">Total Uang Laci + QRIS</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">Rp</span>
+                            <input type="text" inputmode="numeric" id="input-laci-qris-adu" oninput="onLaciQrisManualInput(this)" placeholder="0" class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm font-extrabold text-slate-900">
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-emerald-950 text-white rounded-2xl p-3.5 border border-emerald-800 space-y-2">
+                    <div class="flex items-center justify-between border-b border-emerald-800/80 pb-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wide text-amber-300">Rincian Total Aset Shift Ini</span>
+                        <span id="aset-breakdown-mini" class="text-[10px] font-semibold text-emerald-200">Barang Rp 0 + Kas Rp 0</span>
+                    </div>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex items-center justify-between text-emerald-100"><span>1. Modal Barang Baru (Stok):</span><strong id="rincian-modal-baru-val">Rp 0</strong></div>
+                        <div class="flex items-center justify-between text-emerald-100"><span>2. Uang Laci + Saldo QRIS:</span><strong id="rincian-laci-qris-val">Rp 0</strong></div>
+                        <div class="flex items-center justify-between text-emerald-100"><span>3. Uang Disimpan Selama Jaga:</span><strong id="rincian-uang-simpan-val">Rp 0</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-800/80">
+                        <span class="text-xs font-extrabold text-white">TOTAL ASET GABUNGAN:</span>
+                        <strong id="total-aset-gabungan-display" class="text-base sm:text-lg font-extrabold text-amber-300">Rp 0</strong>
+                    </div>
+                </div>
+                <div id="settlement-box" class="rounded-2xl p-3.5 border bg-slate-50 border-slate-200 space-y-3">
+                    <div class="space-y-1 border-b border-slate-200/80 pb-2">
+                        <div class="flex items-center justify-between text-[11px] text-slate-500"><span>Patokan Modal Lama:</span><strong id="rincian-modal-lama-val">Rp 0</strong></div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500"><span>Total Aset Gabungan Sekarang:</span><strong id="rincian-total-aset-val">Rp 0</strong></div>
+                        <div class="flex items-center justify-between gap-2 pt-1"><span class="text-xs font-extrabold text-slate-700">Selisih:</span><span id="settlement-diff-text" class="text-base sm:text-lg font-extrabold text-slate-900">Rp 0</span></div>
+                    </div>
+                    <div id="settlement-breakdown"><p class="text-xs text-slate-500">Total aset gabungan seimbang dengan Modal Lama.</p></div>
+                    <div class="pt-2 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="openPrintModal('adu')" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition">Print Struk Adu Modal Saja</button>
+                        <button type="button" onclick="promoteModalBaruToModalLama()" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">Simpan Jadi Patokan Modal Lama</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BAR TOMBOL BAWAH -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200">
+        <div class="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 flex items-center gap-2">
+            <button type="button" onclick="copyWaReport()" class="flex-1 py-3 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs transition">Salin WA</button>
+            <button type="button" onclick="openPrintModal('barang')" class="flex-1 py-3 px-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs transition">Struk Barang</button>
+            <button type="button" onclick="openPrintModal('adu')" class="flex-1 py-3 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">Struk Adu Modal</button>
+        </div>
+    </div>
+
+    <!-- MODAL SCAN FOTO STRUK AGEN (FOKUS: NAMA, TOTAL BARANG, HARGA BARANG) -->
+    <div id="modal-scan-agen" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-900">Import Produk dari Struk Agen</h3>
+                    <p class="text-[11px] text-slate-500">Fokus baca: Nama Barang, Total Barang, dan Harga Barang</p>
+                </div>
+                <button type="button" onclick="closeScanAgenModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-600">Tutup</button>
+            </div>
+
+            <div class="p-5 space-y-3.5">
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-2.5">
+                    <span class="text-xs font-extrabold text-sky-950 block">Cara 1: Foto Struk (Otomatis Pra-Proses Kontras &amp; Tajam)</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="py-2.5 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs text-center cursor-pointer transition">
+                            Ambil Foto Kamera
+                            <input type="file" accept="image/*" capture="environment" onchange="handleAgenImageUpload(event)" class="hidden">
+                        </label>
+                        <label class="py-2.5 px-3 rounded-xl bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 font-extrabold text-xs text-center cursor-pointer transition">
+                            Pilih dari Galeri
+                            <input type="file" accept="image/*" onchange="handleAgenImageUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div id="ocr-progress-box" class="hidden bg-white border border-sky-200 rounded-xl p-2.5 space-y-1">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-sky-900">
+                            <span id="ocr-status-label">Membaca tulisan struk agen...</span>
+                            <span id="ocr-percent-label">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-sky-100 rounded-full overflow-hidden">
+                            <div id="ocr-progress-bar" class="h-full bg-sky-600 transition-all" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-900">Cara 2: Teks Struk Agen (Tempel / Hasil Scan)</span>
+                        <button type="button" onclick="fillSampleAgenText()" class="text-[10px] font-bold text-sky-700 underline">Contoh Format</button>
+                    </div>
+                    <textarea id="agen-raw-text" rows="4" placeholder="Tempel teks struk agen di sini..."
+                        class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-mono focus:outline-none focus:border-sky-600"></textarea>
+                    <button type="button" onclick="parseAgenTextToPreview()" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">Baca &amp; Deteksi Daftar Produk</button>
+                </div>
+
+                <div id="agen-preview-section" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span id="agen-detected-count" class="text-xs font-extrabold text-emerald-900">0 produk terdeteksi</span>
+                        <button type="button" onclick="addEmptyAgenRow()" class="text-[11px] font-bold text-sky-700 hover:underline">+ Tambah Baris</button>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="agen-auto-split-slop" checked onchange="parseAgenTextToPreview()" class="w-4 h-4 rounded border-amber-300 text-emerald-700">
+                            <span class="text-xs font-extrabold text-amber-950">Otomatis pecah 1 SLOP / SLOF / PAK jadi 10 bungkus (÷ 10)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="agen-fill-qty-check" checked class="w-4 h-4 rounded border-amber-300 text-emerald-700">
+                            <span class="text-xs font-bold text-amber-950">Langsung tambahkan Qty dari struk ke hitungan rak layar</span>
+                        </label>
+                    </div>
+
+                    <div id="agen-parsed-list" class="space-y-2.5"></div>
+
+                    <button type="button" onclick="commitAgenItemsToApp()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm transition shadow-sm">
+                        Masukkan Semua Produk ke Aplikasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-box" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 text-xs font-bold max-w-xs w-[90%] text-center">
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'aplusan_warung_madura_ahmad_kh_v2';
+        const LOCKED_APP_TITLE = 'Aplusan Warung Madura';
+        const LOCKED_APP_CREATOR = 'Created by Ahmad KH';
+        const LOCKED_APP_SUBTITLE = 'Cek Modal Barang, Obat Bijian & Bagi 2 Orang Pulang';
+        const STANDARD_WARUNG_UNITS = ['pcs', 'bungkus', 'butir', 'slop', 'sachet', 'botol', 'renceng', 'kg', 'karung', 'dus', 'pak', 'stri', 'ktk', 'ds'];
+
+        let appState = {
+            items: [],
+            modalLama: 0,
+            manualModalBaru: null,
+            uangDisimpan: 0,
+            batches: [],
+            laciQrisTotal: 0,
+            activeRackLabel: '',
+            warungName: LOCKED_APP_TITLE,
+            ownerName: LOCKED_APP_CREATOR,
+            subtitleText: LOCKED_APP_SUBTITLE,
+            warungAddress: '',
+            warungPhone: '',
+            shiftFrom: '',
+            shiftTo: ''
+        };
+
+        let agenDetectedRows = [];
+        let toastTimer = null;
+
+        function formatDots(num) {
+            const val = Math.round(Number(num) || 0);
+            return (val < 0 ? '-' : '') + Math.abs(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        function formatRupiah(num) {
+            const val = Math.round(Number(num) || 0);
+            return (val < 0 ? '-Rp ' : 'Rp ') + formatDots(Math.abs(val));
+        }
+        function parseCleanNumber(str) {
+            if (typeof str === 'number') return Math.max(0, Math.round(str));
+            const digits = String(str || '').replace(/[^\d]/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+        function formatInputDots(inputEl) {
+            const raw = parseCleanNumber(inputEl.value);
+            inputEl.value = raw > 0 ? formatDots(raw) : '';
+        }
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-text');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        function normalisasiNamaProduk(nama) {
+            return String(nama || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+        function buatKodeProdukUnik(nama) {
+            const bersih = normalisasiNamaProduk(nama).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+            return bersih ? `brg_${bersih}` : '';
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {}
+        }
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        function openScanAgenModal() {
+            agenDetectedRows = [];
+            document.getElementById('agen-raw-text').value = '';
+            document.getElementById('agen-preview-section').classList.add('hidden');
+            document.getElementById('ocr-progress-box').classList.add('hidden');
+            document.getElementById('modal-scan-agen').classList.remove('hidden');
+        }
+        function closeScanAgenModal() {
+            document.getElementById('modal-scan-agen').classList.add('hidden');
+        }
+        function fillSampleAgenText() {
+            document.getElementById('agen-raw-text').value = [
+                'TANDA TAMBAH GUAVA',
+                '5 BKS 25,000 125,000',
+                'SAMPOERNA MILD 16',
+                '1 SLOF 357,000 357,000',
+                'SARIMIE GORENG AYAM KECAP',
+                '1 ds 88,500 88,500'
+            ].join('\n');
+            parseAgenTextToPreview();
+        }
+
+        // Pra-proses gambar struk (grayscale + upscale + kontras tinggi) agar OCR jauh lebih tajam
+        function preprocessReceiptImageForOcr(file) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    try {
+                        const targetW = Math.min(2200, Math.max(1400, img.width * 2));
+                        const scale = targetW / img.width;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const data = imgData.data;
+                        for (let i = 0; i < data.length; i += 4) {
+                            const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                            const boosted = gray > 155 ? 255 : (gray < 85 ? 0 : Math.min(255, Math.max(0, (gray - 128) * 1.8 + 128)));
+                            data[i] = data[i + 1] = data[i + 2] = boosted;
+                        }
+                        ctx.putImageData(imgData, 0, 0);
+                        URL.revokeObjectURL(url);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (err) {
+                        URL.revokeObjectURL(url);
+                        reject(err);
+                    }
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('Gagal memuat gambar struk.'));
+                };
+                img.src = url;
+            });
+        }
+
+        async function handleAgenImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const progBox = document.getElementById('ocr-progress-box');
+            const statusLbl = document.getElementById('ocr-status-label');
+            const pctLbl = document.getElementById('ocr-percent-label');
+            const barEl = document.getElementById('ocr-progress-bar');
+
+            if (progBox) progBox.classList.remove('hidden');
+            if (statusLbl) statusLbl.textContent = 'Menajamkan gambar struk...';
+            if (pctLbl) pctLbl.textContent = '8%';
+            if (barEl) barEl.style.width = '8%';
+
+            try {
+                if (typeof Tesseract === 'undefined') {
+                    throw new Error('Mesin OCR belum siap, silakan tempel teks struk manual.');
+                }
+
+                const preparedImage = await preprocessReceiptImageForOcr(file);
+                const result = await Tesseract.recognize(preparedImage, 'ind+eng', {
+                    tessedit_pageseg_mode: '6',
+                    preserve_interword_spaces: '1',
+                    logger: m => {
+                        if (m && typeof m.progress === 'number') {
+                            const pct = Math.min(100, Math.round(m.progress * 100));
+                            if (statusLbl) statusLbl.textContent = m.status || 'Membaca tulisan...';
+                            if (pctLbl) pctLbl.textContent = pct + '%';
+                            if (barEl) barEl.style.width = pct + '%';
+                        }
+                    }
+                });
+
+                const extracted = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+                document.getElementById('agen-raw-text').value = extracted;
+                parseAgenTextToPreview();
+                showToast('Scan selesai! Fokus ke nama, total barang, dan harga.');
+            } catch (err) {
+                showToast(err.message || 'Gagal membaca foto struk.');
+            }
+        }
+
+        function guessCategoryFromName(name) {
+            const low = name.toLowerCase();
+            if (/surya|mild|djarum|sampoerna|marlboro|esse|camel|magnum|rokok|kretek|dji sam soe|bold|samso/.test(low)) return 'Rokok';
+            if (/beras|gula|minyak|telur|indomie|mie|sarimie|terigu|kecap|garam|gas/.test(low)) return 'Sembako';
+            if (/aqua|le minerale|teh|kopi|susu|floridina|golda|energen|galon/.test(low)) return 'Minuman';
+            if (/bodrex|paramex|oskadon|panadol|promag|mylanta|entrostop|diatabs|mixagrip|komix|konidin|tolak angin|antangin/.test(low)) return 'Obat Bijian';
+            return 'Kebutuhan Harian';
+        }
+
+        function normalizeAgenUnitToken(rawUnitToken) {
+            const u = String(rawUnitToken || 'pcs').toLowerCase().trim();
+            if (u === 'slof') return 'slop';
+            if (u === 'pack') return 'pak';
+            if (u === 'bks') return 'bungkus';
+            if (u === 'rcg') return 'renceng';
+            if (u === 'btl') return 'botol';
+            return u || 'pcs';
+        }
+
+        const RECEIPT_NOISE_REGEX = /^(toko|cahaya baru|kp\.|pengkolan|hp\.?\/?wa|pelanggan|alamat|kassa|kasir|no\.?|tgl|jumlah harga|bayar tunai|bayar|kembali|subtotal|total|grand\s*total|ppn|diskon|terima\s*kasih)/i;
+
+        function parseAgenTextToPreview() {
+            const raw = document.getElementById('agen-raw-text')?.value || '';
+            const autoSplitSlop = document.getElementById('agen-auto-split-slop')?.checked !== false;
+            const lines = raw
+                .split(/\r?\n/)
+                .map(l => l.replace(/[|®§™~©]/g, ' ').replace(/\s+/g, ' ').trim())
+                .filter(l => l.length > 1 && !RECEIPT_NOISE_REGEX.test(l));
+
+            const rows = [];
+            let pendingName = '';
+
+            function extractPriceValue(token) {
+                if (!token) return 0;
+                const normalized = String(token).replace(/[Oo]/g, '0').replace(/[^\d.,]/g, '');
+                return parseCleanNumber(normalized);
+            }
+
+            function buildDetectedRow(rawName, rawQty, rawUnitToken, priceA, priceB) {
+                const baseQty = parseFloat(String(rawQty || '1').replace(',', '.')) || 1;
+                const unitUpper = (rawUnitToken || 'pcs').toUpperCase();
+                let baseUnit = normalizeAgenUnitToken(rawUnitToken);
+
+                const pA = extractPriceValue(priceA);
+                const pB = extractPriceValue(priceB);
+                let baseTotal = pB > 0 ? pB : Math.round(pA * baseQty);
+                if (pA > 0 && pB === 0) baseTotal = pA;
+
+                let divisor = 1;
+                if (autoSplitSlop && /^(SLOP|SLOF|PAK|PACK)$/.test(unitUpper)) {
+                    divisor = 10;
+                    baseUnit = 'bungkus';
+                }
+
+                const cleanName = String(rawName || '').replace(/^\d+[\.\)]\s*/, '').replace(/\s+/g, ' ').trim();
+                if (!cleanName || baseTotal <= 0) return null;
+
+                const finalQty = Math.round(baseQty * divisor * 100) / 100;
+                const unitCost = Math.round(baseTotal / finalQty);
+
+                return {
+                    name: cleanName,
+                    category: guessCategoryFromName(cleanName),
+                    baseQty,
+                    baseTotal,
+                    divisor,
+                    unit: baseUnit,
+                    qty: finalQty,
+                    unitCost
+                };
+            }
+
+            for (const line of lines) {
+                // Pola 2-baris struk agen: "5 BKS 25,000 125,000" atau "1 SLOF 357,000 357,000"
+                const twoColQtyMatch = line.match(/^(\d+(?:[.,]\d+)?)\s*(BKS|PAK|PACK|SLOP|SLOF|KTK|STRI|DS|PCS|BOX|RCG|BTL|KG|SACHET|BUTIR|KARUNG)\b.*?([0-9Oo.,]{3,})\s+([0-9Oo.,]{3,})$/i);
+                if (twoColQtyMatch && pendingName) {
+                    const row = buildDetectedRow(pendingName, twoColQtyMatch[1], twoColQtyMatch[2], twoColQtyMatch[3], twoColQtyMatch[4]);
+                    if (row) { rows.push(row); pendingName = ''; continue; }
+                }
+
+                const qtyPriceMatch = line.match(/^(\d+(?:[.,]\d+)?)\s*(BKS|PAK|PACK|SLOP|SLOF|KTK|STRI|DS|PCS|BOX|RCG|BTL|KG|SACHET|BUTIR|KARUNG)?\s*[@xX*]?\s*(?:Rp\s*)?([0-9Oo.,]{3,})$/i);
+                if (qtyPriceMatch && pendingName) {
+                    const row = buildDetectedRow(pendingName, qtyPriceMatch[1], qtyPriceMatch[2], qtyPriceMatch[3], 0);
+                    if (row) { rows.push(row); pendingName = ''; continue; }
+                }
+
+                const inlineMatch = line.match(/^([A-Za-z0-9][A-Za-z0-9\s./()-]{2,}?)\s+(\d+(?:[.,]\d+)?)\s*(BKS|PAK|PACK|SLOP|SLOF|KTK|STRI|DS|PCS|BOX|RCG|BTL|KG|SACHET|BUTIR|KARUNG)?\s+(?:Rp\s*)?([0-9Oo.,]{3,})(?:\s+([0-9Oo.,]{3,}))?$/i);
+                if (inlineMatch) {
+                    const row = buildDetectedRow(inlineMatch[1], inlineMatch[2], inlineMatch[3], inlineMatch[4], inlineMatch[5] || 0);
+                    if (row) { rows.push(row); pendingName = ''; continue; }
+                }
+
+                if (/[A-Za-z]{2,}/.test(line)) {
+                    pendingName = line;
+                }
+            }
+
+            agenDetectedRows = rows;
+            renderAgenParsedList();
+        }
+
+        function setAgenRowDivisor(idx, divVal) {
+            const row = agenDetectedRows[idx];
+            if (!row) return;
+            const cleanDiv = Math.max(1, parseInt(divVal, 10) || 1);
+            const baseQty = Number(row.baseQty) || 1;
+            const baseTotal = Number(row.baseTotal) || Math.round((Number(row.qty) || 1) * (Number(row.unitCost) || 0));
+            row.divisor = cleanDiv;
+            row.qty = Math.round(baseQty * cleanDiv * 100) / 100;
+            row.unitCost = row.qty > 0 ? Math.round(baseTotal / row.qty) : 0;
+            renderAgenParsedList();
+        }
+
+        function renderAgenParsedList() {
+            const sec = document.getElementById('agen-preview-section');
+            const listEl = document.getElementById('agen-parsed-list');
+            const countEl = document.getElementById('agen-detected-count');
+            if (!sec || !listEl || !countEl) return;
+
+            sec.classList.remove('hidden');
+            countEl.textContent = `${agenDetectedRows.length} produk terdeteksi`;
+
+            if (agenDetectedRows.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">Belum ada produk terdeteksi. Klik <b>+ Tambah Baris</b> atau rapikan teks struk.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = agenDetectedRows.map((row, idx) => {
+                const totalNote = Number(row.baseTotal) || Math.round((Number(row.qty) || 1) * (Number(row.unitCost) || 0));
+                return `
+                <div class="bg-white border border-slate-300 rounded-xl p-2.5 space-y-2 shadow-xs">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900">#${idx + 1}</span>
+                        <input type="text" value="${escapeHtml(row.name)}" onchange="updateAgenRowField(${idx}, 'name', this.value)"
+                            class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-extrabold text-slate-900">
+                        <button type="button" onclick="removeAgenRow(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Hapus</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 mb-0.5">Total Barang</label>
+                            <input type="number" step="any" min="0" value="${row.qty}" onchange="updateAgenRowField(${idx}, 'qty', this.value)"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-extrabold text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 mb-0.5">Satuan</label>
+                            <select onchange="updateAgenRowField(${idx}, 'unit', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold">
+                                ${STANDARD_WARUNG_UNITS.map(u => `<option value="${u}" ${u === row.unit ? 'selected' : ''}>${u}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 mb-0.5">Harga Satuan (Rp)</label>
+                            <input type="text" inputmode="numeric" value="${formatDots(row.unitCost)}" oninput="formatInputDots(this)" onchange="updateAgenRowField(${idx}, 'unitCost', this.value)"
+                                class="w-full bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1 text-xs font-extrabold text-emerald-900">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-500">
+                        <span>Harga Nota: <b>${formatRupiah(totalNote)}</b></span>
+                        <label class="flex items-center gap-1">
+                            <span>Bagi:</span>
+                            <select onchange="setAgenRowDivisor(${idx}, this.value)" class="bg-amber-50 border border-amber-300 rounded px-1.5 py-0.5 font-bold text-amber-950">
+                                ${[1,2,3,4,5,6,10,12,20,24,40,50,100].map(n => `<option value="${n}" ${row.divisor === n ? 'selected' : ''}>÷ ${n}</option>`).join('')}
+                            </select>
+                        </label>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateAgenRowField(idx, field, val) {
+            if (!agenDetectedRows[idx]) return;
+            if (field === 'qty') agenDetectedRows[idx].qty = Math.max(0, parseFloat(val) || 0);
+            else if (field === 'unitCost') agenDetectedRows[idx].unitCost = parseCleanNumber(val);
+            else agenDetectedRows[idx][field] = String(val || '').trim();
+        }
+        function addEmptyAgenRow() {
+            agenDetectedRows.push({ name: 'Produk Baru', category: 'Lainnya', baseQty: 1, baseTotal: 0, divisor: 1, unit: 'pcs', qty: 1, unitCost: 0 });
+            renderAgenParsedList();
+        }
+        function removeAgenRow(idx) {
+            agenDetectedRows.splice(idx, 1);
+            renderAgenParsedList();
+        }
+        function commitAgenItemsToApp() {
+            if (!agenDetectedRows.length) return;
+            const addQtyToRack = document.getElementById('agen-fill-qty-check')?.checked !== false;
+            let added = 0, updated = 0;
+
+            agenDetectedRows.forEach(row => {
+                if (!row.name || row.unitCost <= 0) return;
+                const cleanName = row.name.trim().replace(/\s+/g, ' ');
+                const key = normalisasiNamaProduk(cleanName);
+                const existing = appState.items.find(i => normalisasiNamaProduk(i.name) === key);
+                if (existing) {
+                    existing.costPrice = row.unitCost;
+                    existing.unit = row.unit || existing.unit;
+                    existing.updatedAt = Date.now();
+                    if (addQtyToRack && row.qty > 0) existing.qty = (Number(existing.qty) || 0) + row.qty;
+                    updated++;
+                } else {
+                    appState.items.unshift({
+                        id: buatKodeProdukUnik(cleanName) || ('wm-' + Date.now()),
+                        name: cleanName,
+                        category: row.category || guessCategoryFromName(cleanName),
+                        unit: row.unit || 'pcs',
+                        costPrice: row.unitCost,
+                        qty: addQtyToRack ? row.qty : 0,
+                        updatedAt: Date.now()
+                    });
+                    added++;
+                }
+            });
+
+            saveState();
+            closeScanAgenModal();
+            showToast(`Selesai! ${added} baru & ${updated} diperbarui.`);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+        });
+    </script>
+</body>
+</html>
