@@ -198,6 +198,11 @@
             overflow: visible !important;
             display: block !important;
         }
+        /* Profil petugas harus berada di atas panel pencarian layar penuh. */
+        body.search-focus #modal-profile {
+            z-index: 200 !important;
+        }
+
         body.search-focus #panel-items {
             position: fixed !important;
             z-index: 80 !important;
