@@ -792,12 +792,30 @@
             </div>
 
             <div class="px-5 pt-3">
-                <button type="button" onclick="document.getElementById('receipt-history-section')?.scrollIntoView({behavior:'smooth',block:'start'})"
+                <button type="button" onclick="openProfileSection('receipt-history-section')"
                     class="w-full rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-xs py-2.5">
                     🧾 Buka Riwayat Cetak &amp; Struk Gabungan Teman
                 </button>
             </div>
-            <form onsubmit="handleProfileSubmit(event)" class="p-5 space-y-3.5">
+            
+                <div id="profile-shortcut-menu" class="px-5 pb-5 grid grid-cols-1 gap-2">
+                    <button type="button" onclick="openProfileSection('profile-settings-section')" class="w-full flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm">
+                        <span class="text-xl">⚙️</span><span class="flex-1"><b class="block text-xs text-slate-900">Pengaturan Warung</b><small class="text-[10px] text-slate-500">Alamat, WhatsApp, rak, dan shift</small></span><b>›</b>
+                    </button>
+                    <button type="button" onclick="openProfileSection('receipt-history-section')" class="w-full flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left shadow-sm">
+                        <span class="text-xl">🧾</span><span class="flex-1"><b class="block text-xs text-emerald-950">Riwayat Cetak Struk</b><small class="text-[10px] text-emerald-800">Lihat struk yang pernah dicetak</small></span><b>›</b>
+                    </button>
+                    <button type="button" onclick="openProfileSection('staff-identity-section')" class="w-full flex items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-left shadow-sm">
+                        <span class="text-xl">👤</span><span class="flex-1"><b class="block text-xs text-indigo-950">Identitas Petugas</b><small class="text-[10px] text-indigo-800">Nama petugas aktif</small></span><b>›</b>
+                    </button>
+                    <button type="button" onclick="openProfileSection('staff-product-history-section')" class="w-full flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-3 text-left shadow-sm">
+                        <span class="text-xl">📦</span><span class="flex-1"><b class="block text-xs text-sky-950">Riwayat Tambah Produk</b><small class="text-[10px] text-sky-800">Kalender penambahan produk</small></span><b>›</b>
+                    </button>
+                    <button type="button" onclick="openProfileSection('staff-price-history-section')" class="w-full flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left shadow-sm">
+                        <span class="text-xl">💰</span><span class="flex-1"><b class="block text-xs text-amber-950">Riwayat Ganti Harga</b><small class="text-[10px] text-amber-800">Kalender perubahan harga</small></span><b>›</b>
+                    </button>
+                </div>
+<section id="profile-settings-section" class="hidden"><div class="px-5 pt-4"><button type="button" onclick="backToProfileMenu()" class="rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">← Kembali ke menu Profil</button></div><form onsubmit="handleProfileSubmit(event)" class="p-5 space-y-3.5">
                 <div class="bg-emerald-950 text-white rounded-2xl p-4 border border-emerald-800 space-y-2.5 shadow-sm">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950">
@@ -876,10 +894,10 @@
                     <button type="button" onclick="closeProfileModal()" class="flex-1 py-3 rounded-xl bg-slate-100 font-bold text-xs text-slate-700 cursor-pointer">Batal</button>
                     <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 font-extrabold text-xs text-white cursor-pointer">Simpan Pengaturan</button>
                 </div>
-            </form>
+            </form></section>
 
             <section class="px-5 pb-5 space-y-3">
-                <div id="receipt-history-section" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-3 space-y-3 scroll-mt-4">
+                <div id="receipt-history-section" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-3 space-y-3 scroll-mt-4"><button type="button" onclick="backToProfileMenu()" class="mb-2 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">← Kembali ke menu Profil</button>
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h4 class="text-sm font-extrabold text-emerald-950">🧾 Riwayat Cetak Struk</h4>
@@ -903,7 +921,7 @@
                     <div id="receipt-history-selected-label" class="text-xs font-extrabold text-slate-800">Pilih tanggal pada kalender</div>
                     <div id="receipt-history-list" class="space-y-2"></div>
                 </div>
-                <div id="staff-identity-section" class="rounded-2xl border border-indigo-200 bg-indigo-50 p-3 space-y-2.5">
+                <div id="staff-identity-section" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50 p-3 space-y-2.5"><button type="button" onclick="backToProfileMenu()" class="mb-2 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">← Kembali ke menu Profil</button>
                     <div>
                         <h4 class="text-sm font-extrabold text-indigo-950">👤 Identitas Petugas</h4>
                         <p class="text-[10px] text-indigo-800">Nama wajib diisi. Nama ini dicatat saat menambah produk dan mengganti harga, termasuk dari perangkat yang memakai Firebase yang sama.</p>
@@ -913,7 +931,7 @@
                     <p id="staff-identity-status" class="text-[10px] text-indigo-800">Identitas belum diatur.</p>
                     <button type="button" onclick="saveStaffIdentity()" class="w-full rounded-xl bg-indigo-700 px-3 py-2.5 text-xs font-extrabold text-white">Simpan Nama Petugas</button>
                 </div>
-                <div id="staff-product-history-section" class="rounded-2xl border border-sky-200 bg-sky-50 p-3 space-y-2.5">
+                <div id="staff-product-history-section" class="hidden rounded-2xl border border-sky-200 bg-sky-50 p-3 space-y-2.5"><button type="button" onclick="backToProfileMenu()" class="mb-2 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">← Kembali ke menu Profil</button>
                     <div class="flex items-center justify-between gap-2">
                         <div><h4 class="text-sm font-extrabold text-sky-950">📦 Riwayat Tambah Produk</h4><p class="text-[10px] text-sky-800">Catatan produk baru dan nama petugas yang menambahkan.</p></div>
                         <button type="button" onclick="renderStaffPriceHistory()" class="rounded-lg bg-white border border-sky-200 px-2 py-1 text-[10px] font-bold text-sky-900">Muat ulang</button>
@@ -929,7 +947,7 @@
                     <div id="staff-product-selected-label" class="text-xs font-extrabold text-slate-800">Pilih tanggal pada kalender</div>
                     <div id="staff-product-history-list" class="space-y-2"><p class="text-[10px] text-sky-800">Belum ada riwayat tambah produk.</p></div>
                 </div>
-                <div id="staff-price-history-section" class="rounded-2xl border border-amber-200 bg-amber-50 p-3 space-y-2.5">
+                <div id="staff-price-history-section" class="hidden rounded-2xl border border-amber-200 bg-amber-50 p-3 space-y-2.5"><button type="button" onclick="backToProfileMenu()" class="mb-2 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">← Kembali ke menu Profil</button>
                     <div class="flex items-center justify-between gap-2">
                         <div><h4 class="text-sm font-extrabold text-amber-950">💰 Riwayat Ganti Harga</h4><p class="text-[10px] text-amber-800">Harga lama, harga baru, nama petugas, tanggal, dan waktu.</p></div>
                         <button type="button" onclick="renderStaffPriceHistory()" class="rounded-lg bg-white border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-900">Muat ulang</button>
@@ -6743,5 +6761,20 @@
         if(!document.getElementById('modal-archived-receipts')){ const el=document.createElement('div'); el.id='modal-archived-receipts'; el.className='hidden fixed inset-0 z-[150] bg-slate-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4'; el.innerHTML='<div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 shadow-2xl"><div id="archived-receipts-content"></div></div>'; document.body.appendChild(el); }
 
 </script>
-</body>
+
+<script>
+function openProfileSection(id) {
+  const ids = ['profile-shortcut-menu','profile-settings-section','receipt-history-section','staff-identity-section','staff-product-history-section','staff-price-history-section'];
+  ids.forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle('hidden', x!==id); });
+  const modal=document.getElementById('modal-profile');
+  if(modal) modal.querySelector('.overflow-y-auto')?.scrollTo({top:0,behavior:'smooth'});
+  if(id==='staff-product-history-section' || id==='staff-price-history-section') {
+    if(typeof renderStaffPriceHistory==='function') renderStaffPriceHistory();
+  }
+}
+function backToProfileMenu() {
+  openProfileSection('profile-shortcut-menu');
+}
+</script>
+\n</body>
 </html>
